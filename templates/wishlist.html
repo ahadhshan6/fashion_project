@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="wishlist-container">
+
+    <h2 class="page-title">My Wishlist ❤️</h2>
+
+    {% if items %}
+
+    <div class="products">
+
+        {% for item in items %}
+        <div class="card">
+
+            <div class="image-box">
+                <img src="{{ item.product.image.url }}">
+            </div>
+
+            <div class="card-body">
+                <h3>{{ item.product.name }}</h3>
+
+                <div class="rating">⭐⭐⭐⭐☆</div>
+
+                <p class="price">₹{{ item.product.price }}</p>
+
+                <!-- ADD TO CART -->
+                <a href="/add/{{ item.product.id }}" class="btn-cart">
+                    Add to Cart
+                </a>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <!-- EMPTY STATE -->
+    <div class="empty-wishlist">
+        <h3>No items in wishlist 💔</h3>
+        <p>Start adding your favorite products</p>
+        <a href="/" class="btn-home">Shop Now</a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="success-container">
+
+    <div class="success-card">
+        <div class="success-icon">✅</div>
+
+        <h2>Order Placed Successfully!</h2>
+        <p>Total Paid: ₹{{ total }}</p>
+
+        <a href="/" class="btn-home">Continue Shopping</a>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="product-page">
+
+    <!-- LEFT: IMAGES -->
+    <div class="product-images">
+
+        <div class="thumbs">
+            <img src="{{ product.image.url }}" onclick="changeImage(this)">
+
+            {% for img in product.images.all %}
+                <img src="{{ img.image.url }}" onclick="changeImage(this)">
+            {% endfor %}
+        </div>
+
+        <div class="main-img">
+            <img src="{{ product.image.url }}" id="mainImage">
+        </div>
+
+    </div>
+
+    <!-- RIGHT: DETAILS -->
+    <div class="product-details">
+
+        <h1>{{ product.name }}</h1>
+
+        <!-- 💸 PRICE -->
+        <p class="price">
+            {% if product.discount_percentage > 0 %}
+                <span class="old-price">₹{{ product.price }}</span>
+                <span class="new-price">₹{{ product.discounted_price }}</span>
+                <span class="offer">{{ product.discount_percentage }}% OFF</span>
+            {% else %}
+                ₹{{ product.price }}
+            {% endif %}
+        </p>
+
+        <!-- ⭐ RATING -->
+        <div class="avg-rating">
+            ⭐ {{ product.average_rating }} / 5
+        </div>
+
+        <p class="stock">In Stock</p>
+
+        <!-- 🛒 ADD TO CART FORM (FIXED) -->
+        <form method="POST" action="{% url 'add_to_cart' product.id %}">
+            {% csrf_token %}
+
+            <!-- 👕 SIZE -->
+            <div class="sizes">
+                <h4>Select Size:</h4>
+
+                <label><input type="radio" name="size" value="XS" required> XS</label>
+                <label><input type="radio" name="size" value="S"> S</label>
+                <label><input type="radio" name="size" value="M"> M</label>
+                <label><input type="radio" name="size" value="L"> L</label>
+            </div>
+
+            <!-- 🔢 QUANTITY -->
+            <div class="qty-box">
+                <button type="button" onclick="changeQty(-1)">-</button>
+                <input type="text" id="qty" name="quantity" value="1" readonly>
+                <button type="button" onclick="changeQty(1)">+</button>
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn-cart">
+                ADD TO CART
+            </button>
+
+        </form>
+
+        <br>
+
+        <!-- ❤️ WISHLIST -->
+        <a href="{% url 'add_to_wishlist' product.id %}" class="btn-wishlist">
+            ❤️ Add to Wishlist
+        </a>
+
+        <!-- DESCRIPTION -->
+        <div class="desc">
+            <h3>Description</h3>
+            <p>{{ product.description }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<!-- ⭐ ADD REVIEW -->
+<div class="review-section">
+
+    <h2>⭐ Add Your Review</h2>
+
+    {% if user.is_authenticated %}
+    <form method="POST" action="{% url 'add_review' product.id %}">
+        {% csrf_token %}
+
+        <div class="star-rating">
+            <input type="radio" name="rating" id="star5" value="5"><label for="star5">★</label>
+            <input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label>
+            <input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label>
+            <input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label>
+            <input type="radio" name="rating" id="star1" value="1" required><label for="star1">★</label>
+        </div>
+
+        <br>
+
+        <textarea name="comment" placeholder="Write your review..." required></textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Review</button>
+    </form>
+    {% else %}
+        <p>Login to add review</p>
+    {% endif %}
+
+</div>
+
+<hr>
+
+<!-- 💬 REVIEWS -->
+<div class="review-list">
+
+    <h2>Customer Reviews</h2>
+
+    {% for review in reviews %}
+    <div class="review-box">
+        <strong>{{ review.user.username }}</strong><br>
+
+        <div class="stars">
+            {% for i in "12345"|make_list %}
+                {% if forloop.counter <= review.rating %}
+                    <span class="filled">★</span>
+                {% else %}
+                    <span>☆</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <p>{{ review.comment }}</p>
+        <small>{{ review.created_at }}</small>
+    </div>
+    {% empty %}
+        <p>No reviews yet</p>
+    {% endfor %}
+
+</div>
+
+<!-- 🔥 JS -->
+<script>
+function changeImage(element) {
+    document.getElementById("mainImage").src = element.src;
+}
+
+function changeQty(val) {
+    let qty = document.getElementById("qty");
+    let current = parseInt(qty.value);
+
+    if (current + val >= 1) {
+        qty.value = current + val;
+    }
+}
+</script>
+
+{% endblock %}

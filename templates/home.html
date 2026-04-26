@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<br>
+<h2 class="page-title"><br>    PRODUCT LIST </h2>
+<br>
+
+<div class="hero">
+    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+    <div class="hero-text">
+        <h1>HINLERS</h1>
+        <p>Wear the confidence</p>
+    </div>
+</div>
+
+<div class="products">
+    {% for product in products %}
+    <div class="card">
+
+    <div class="image-box">
+
+        <!-- CLICKABLE IMAGE -->
+        <a href="{% url 'product_detail' product.id %}">
+            <img src="{{ product.image.url }}">
+        </a>
+
+        {% if product.discount_percentage > 0 %}
+    <span class="old-price">₹{{ product.price }}</span>
+    <span class="new-price">₹{{ product.discounted_price }}</span>
+{% else %}
+    ₹{{ product.price }}
+{% endif %}
+
+        <!-- WISHLIST -->
+        <a href="{% url 'add_to_wishlist' product.id %}" class="wishlist">
+            ❤️
+        </a>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- CLICKABLE NAME -->
+        <a href="{% url 'product_detail' product.id %}">
+            <h3>{{ product.name }}</h3>
+        </a>
+
+        <div class="rating">⭐⭐⭐⭐☆</div>
+
+        <p class="price">₹{{ product.price }}</p>
+
+        <!-- ADD TO CART -->
+        <a href="{% url 'add_to_cart' product.id %}" class="btn-cart">
+            Add to Cart
+        </a>
+        {% if product.is_new %}
+    <span class="new-badge">NEW</span>
+{% endif %}
+
+    </div>
+
+</div>
+    {% endfor %}
+</div>
+
+{% endblock %}

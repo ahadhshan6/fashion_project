@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="payment-container">
+
+    <h2 class="page-title">Payment 💳</h2>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary">
+        {% for item in items %}
+        <div class="summary-item">
+            <span>{{ item.product.name }}</span>
+            <span>× {{ item.quantity }}</span>
+            <span>₹{{ item.product.price }}</span>
+        </div>
+        {% endfor %}
+
+        <hr>
+
+        <h3 class="total">Total: ₹{{ total }}</h3>
+    </div>
+
+    <!-- PAYMENT FORM -->
+    <form method="POST" action="{% url 'payment' %}" class="payment-form">
+        {% csrf_token %}
+
+        <h4>Select Payment Method</h4>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="COD" checked>
+            <span>Cash on Delivery</span>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="Online">
+            <span>Online Payment</span>
+        </label>
+
+        <button type="submit" class="pay-btn">
+            Place Order
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
